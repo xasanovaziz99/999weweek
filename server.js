@@ -132,7 +132,12 @@ app.post('/api/guess', limit(20, 3600e3), dailyCap, async (req, res) => {
         { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } },
         { type: 'text', text:
           'This is a rough sketch drawn by a user. Which famous towers, skyscrapers, monuments or landmarks of the world does its shape resemble? ' +
-          'Return ONLY a JSON array of 6 objects (best match first), no markdown. Prefer widely known landmarks that have their own English Wikipedia article, and give each article title exactly as it appears on Wikipedia. Keys: ' +
+          'Search the whole world, not only the most famous Western landmarks. ' +
+          'Return ONLY a JSON array of 6 objects (best match first), no markdown. ' +
+          'Every one of the 6 must be in a DIFFERENT country, and together they must cover at least 4 of these regions: ' +
+          'Europe, East Asia, South and Southeast Asia, Central Asia and the Middle East, Africa, North America, Latin America, Oceania. ' +
+          'Do not pick two buildings from the same country even if both fit well; a less famous building from another country is better than a second one from the same country. ' +
+          'Each must still genuinely resemble the shape of the sketch and have its own English Wikipedia article; give each article title exactly as it appears on Wikipedia. Keys: ' +
           '"name" (name in ' + language + '), "wiki" (exact English Wikipedia article title), ' +
           '"city" and "country" (in ' + language + '), "match" (integer 0-100, how similar the shape is), ' +
           '"lat" and "lon" (decimal coordinates of the landmark), "why" (one short sentence in ' + language + ' explaining the resemblance). ' +
